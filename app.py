@@ -21,6 +21,14 @@ def load_model():
 
 model = load_model()
 
+# Sidebar
+st.sidebar.title("ℹ️ How to Use")
+st.sidebar.markdown("""
+1. Upload a **brain MRI image**
+2. Supported formats: **JPG, PNG, JPEG**
+3. The model will predict the **tumor type**
+4. Confidence score shows prediction certainty
+""")
 
 # UI
 st.title("Brain MRI Tumor Classification")
@@ -54,3 +62,4 @@ if uploaded_file is not None:
     st.subheader("Prediction Result")
     st.write(f"**Tumor Type:** {CLASSES[class_index]}")
     st.write(f"**Confidence:** {confidence:.2f}")
+    st.info(f"The model is most confident that the MRI corresponds to **{CLASSES[class_index]}**.")
